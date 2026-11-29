@@ -11,11 +11,13 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "fastmcp>=4.2.1",
     "httpx>=0.28.1",
+    "mcp>=2.3.0",
+    "openai-agents>=0.26.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "streamlit>=1.67.0",
+    "youtube-transcript-api>=1.2.5",
 ]
 
-[project.scripts]
-test-mcp-server = "test_mcp_server:main"
-
-[build-system]
-requires = ["uv_build>=0.12.3,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false

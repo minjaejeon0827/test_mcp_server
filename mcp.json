@@ -1,0 +1,10 @@
+{
+    "mcpServers": {
+      "mcp-test": {
+        "command": "D:\\minjae\\test_mcp_server\\.venv\\Scripts\\python.exe",
+        "args": [
+          "D:\\minjae\\test_mcp_server\\src\\mcp_server.py"
+        ]
+      }
+    }
+}
