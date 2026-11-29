@@ -15,6 +15,7 @@ dependencies = [
     "openai-agents>=0.26.0",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
+    "selenium>=4.54.0",
     "streamlit>=1.67.0",
     "youtube-transcript-api>=1.2.5",
 ]

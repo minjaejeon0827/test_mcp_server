@@ -52,7 +52,6 @@ def search_youtube_videos(query: str) :
         # 1. 동영상 검색
         max_results: int = 20
         search_url = f"{YOUTUBE_API_URL}/search?part=snippet&q={requests.utils.quote(query)}&type=video&maxResults={max_results}&key={YOUTUBE_API_KEY}"
-        print(f"Searching YouTube with URL: {search_url}", file=sys.stderr)
 
         search_response = requests.get(search_url)
         search_data = search_response.json()
@@ -63,7 +62,6 @@ def search_youtube_videos(query: str) :
             return []
 
         video_details_url = f"{YOUTUBE_API_URL}/videos?part=snippet,statistics&id={','.join(video_ids)}&key={YOUTUBE_API_KEY}"
-        print(f"영상 정보 가져오는 중: {video_details_url}", file=sys.stderr)
         details_response = requests.get(video_details_url)
         details_response.raise_for_status()
         details_data = details_response.json()
@@ -96,7 +94,7 @@ def search_youtube_videos(query: str) :
         return videos
 
     except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
+        print(f"Error: {type(e).__name__}", file=sys.stderr)
         return []
     
 

@@ -1,7 +1,8 @@
+import os
 import sys
 import asyncio
 import streamlit as st
-import json
+from pathlib import Path
 from openai.types.responses import ResponseTextDeltaEvent
 from openai import AsyncOpenAI
 from agents import Agent, Runner, OpenAIResponsesModel
@@ -16,21 +17,19 @@ if sys.platform == "win32":
 async def setup_mcp_servers():
     servers = []
     
-    # mcp.json 파일에서 설정 읽기
-    with open('mcp.json', 'r') as f:
-        config = json.load(f)
-    
-    # 구성된 MCP 서버들을 순회
-    for server_name, server_config in config.get('mcpServers', {}).items():
-        mcp_server = MCPServerStdio(
-            params={
-                "command": server_config.get("command"),
-                "args": server_config.get("args", [])
-            },
-            cache_tools_list=True
-        )
-        await mcp_server.connect()
-        servers.append(mcp_server)
+    # 배포 환경(Linux)에서도 동작하도록 현재 파이썬과 파일 위치를 기준으로 실행
+    server_path = Path(__file__).resolve().parent / "mcp_server.py"
+    mcp_server = MCPServerStdio(
+        params={
+            "command": sys.executable,
+            "args": [str(server_path)],
+            # MCP 서버는 별도 프로세스라 환경변수를 직접 전달해야 함
+            "env": {"YOUTUBE_API_KEY": os.environ["YOUTUBE_API_KEY"]},
+        },
+        cache_tools_list=True,
+    )
+    await mcp_server.connect()
+    servers.append(mcp_server)
 
     return servers
 
