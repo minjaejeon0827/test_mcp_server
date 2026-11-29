@@ -97,7 +97,6 @@ Claude, Cursor와 같은 MCP 클라이언트 애플리케이션에서 로컬 MCP
 ```
 test_mcp_server/
 ├── src/
-|   ├── mcp_server_functions.ipynb   # MCP 서버 함수 예제 노트북
 |   ├── mcp_server.py                # MCP 서버 구현
 |   ├── openai_agents_basics.py      # OpenAI Agent 기본 예제
 |   └── mcp_client.py                # Streamlit MCP Client
